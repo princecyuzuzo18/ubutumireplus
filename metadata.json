@@ -1,0 +1,6 @@
+{
+  "name": "UBUTUMIRE PLUS",
+  "description": "Digital invitation and event management SaaS platform for Rwanda and Africa — Tegura. Tumira. Twishimane.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

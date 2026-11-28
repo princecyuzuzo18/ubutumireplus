@@ -1,0 +1,97 @@
+-- Phase 1: database-backed reminder schedules, idempotent job queue and delivery attempts.
+-- MariaDB parity for 013_reminders_sqlite.sql. Additive only.
+
+CREATE TABLE IF NOT EXISTS reminder_schedules (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  organization_id BIGINT UNSIGNED NOT NULL,
+  event_id BIGINT UNSIGNED NOT NULL,
+  type_code VARCHAR(80) NOT NULL,
+  audience ENUM('guest', 'organizer') NOT NULL DEFAULT 'guest',
+  channel ENUM('email', 'sms', 'whatsapp', 'in_app') NOT NULL DEFAULT 'email',
+  offset_days INT NOT NULL DEFAULT 0,
+  send_time VARCHAR(5) NOT NULL DEFAULT '09:00',
+  enabled TINYINT(1) NOT NULL DEFAULT 1,
+  subject_en VARCHAR(255) NULL,
+  subject_rw VARCHAR(255) NULL,
+  body_en TEXT NULL,
+  body_rw TEXT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_reminder_schedule (event_id, type_code),
+  KEY idx_reminder_schedules_event (event_id),
+  CONSTRAINT fk_reminder_schedules_org FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE,
+  CONSTRAINT fk_reminder_schedules_event FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS reminder_jobs (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  organization_id BIGINT UNSIGNED NOT NULL,
+  event_id BIGINT UNSIGNED NOT NULL,
+  schedule_id BIGINT UNSIGNED NULL,
+  invitation_id BIGINT UNSIGNED NULL,
+  guest_id BIGINT UNSIGNED NULL,
+  user_id BIGINT UNSIGNED NULL,
+  type_code VARCHAR(80) NOT NULL,
+  audience ENUM('guest', 'organizer') NOT NULL,
+  channel ENUM('email', 'sms', 'whatsapp', 'in_app') NOT NULL,
+  recipient VARCHAR(255) NOT NULL,
+  subject VARCHAR(255) NULL,
+  body TEXT NULL,
+  language ENUM('en', 'rw') NOT NULL DEFAULT 'en',
+  idempotency_key VARCHAR(191) NOT NULL UNIQUE,
+  status ENUM('queued', 'processing', 'sent', 'delivered', 'failed', 'cancelled') NOT NULL DEFAULT 'queued',
+  attempts INT NOT NULL DEFAULT 0,
+  max_attempts INT NOT NULL DEFAULT 3,
+  next_attempt_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  due_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  provider VARCHAR(60) NULL,
+  provider_reference VARCHAR(191) NULL,
+  last_error TEXT NULL,
+  sent_at DATETIME NULL,
+  delivered_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_reminder_jobs_due (status, next_attempt_at),
+  KEY idx_reminder_jobs_event (event_id, created_at),
+  KEY idx_reminder_jobs_invitation (invitation_id),
+  CONSTRAINT fk_reminder_jobs_org FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE,
+  CONSTRAINT fk_reminder_jobs_event FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE CASCADE,
+  CONSTRAINT fk_reminder_jobs_schedule FOREIGN KEY (schedule_id) REFERENCES reminder_schedules(id) ON DELETE SET NULL,
+  CONSTRAINT fk_reminder_jobs_invitation FOREIGN KEY (invitation_id) REFERENCES invitations(id) ON DELETE CASCADE,
+  CONSTRAINT fk_reminder_jobs_guest FOREIGN KEY (guest_id) REFERENCES guests(id) ON DELETE CASCADE,
+  CONSTRAINT fk_reminder_jobs_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS reminder_attempts (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  job_id BIGINT UNSIGNED NOT NULL,
+  attempt_number INT NOT NULL,
+  provider VARCHAR(60) NULL,
+  channel ENUM('email', 'sms', 'whatsapp', 'in_app') NULL,
+  status ENUM('sent', 'delivered', 'failed') NOT NULL,
+  provider_reference VARCHAR(191) NULL,
+  error TEXT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_reminder_attempts_job (job_id, attempt_number),
+  CONSTRAINT fk_reminder_attempts_job FOREIGN KEY (job_id) REFERENCES reminder_jobs(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS reminder_preferences (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  organization_id BIGINT UNSIGNED NOT NULL,
+  event_id BIGINT UNSIGNED NOT NULL,
+  invitation_id BIGINT UNSIGNED NOT NULL,
+  guest_id BIGINT UNSIGNED NOT NULL,
+  channel ENUM('email', 'sms', 'whatsapp', 'in_app') NOT NULL DEFAULT 'email',
+  language ENUM('en', 'rw') NOT NULL DEFAULT 'en',
+  enabled TINYINT(1) NOT NULL DEFAULT 1,
+  opted_out_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_reminder_pref (invitation_id, channel),
+  KEY idx_reminder_prefs_event (event_id),
+  CONSTRAINT fk_reminder_prefs_org FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE,
+  CONSTRAINT fk_reminder_prefs_event FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE CASCADE,
+  CONSTRAINT fk_reminder_prefs_invitation FOREIGN KEY (invitation_id) REFERENCES invitations(id) ON DELETE CASCADE,
+  CONSTRAINT fk_reminder_prefs_guest FOREIGN KEY (guest_id) REFERENCES guests(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

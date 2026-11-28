@@ -1,0 +1,63 @@
+CREATE TABLE IF NOT EXISTS event_websites (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  event_id BIGINT UNSIGNED NOT NULL,
+  organization_id BIGINT UNSIGNED NOT NULL,
+  slug VARCHAR(180) NOT NULL,
+  custom_title VARCHAR(200) NOT NULL,
+  cover_image_url VARCHAR(500) NULL,
+  host_info TEXT NULL,
+  description TEXT NULL,
+  venue_name VARCHAR(200) NULL,
+  directions_text TEXT NULL,
+  directions_url VARCHAR(500) NULL,
+  programme_json LONGTEXT NOT NULL DEFAULT '[]',
+  dress_code VARCHAR(150) NULL,
+  contact_name VARCHAR(150) NULL,
+  contact_phone VARCHAR(40) NULL,
+  contact_email VARCHAR(190) NULL,
+  sections_json LONGTEXT NOT NULL DEFAULT '{}',
+  theme_json LONGTEXT NOT NULL DEFAULT '{}',
+  is_published TINYINT(1) NOT NULL DEFAULT 0,
+  published_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_event_websites_event (event_id),
+  UNIQUE KEY uq_event_websites_slug (slug),
+  KEY idx_event_websites_org (organization_id),
+  CONSTRAINT fk_event_websites_event FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE CASCADE,
+  CONSTRAINT fk_event_websites_org FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS event_announcements (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  event_website_id BIGINT UNSIGNED NOT NULL,
+  organization_id BIGINT UNSIGNED NOT NULL,
+  title VARCHAR(200) NOT NULL,
+  body TEXT NOT NULL,
+  is_pinned TINYINT(1) NOT NULL DEFAULT 0,
+  published_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_event_announcements_site (event_website_id),
+  CONSTRAINT fk_event_announcements_site FOREIGN KEY (event_website_id) REFERENCES event_websites(id) ON DELETE CASCADE,
+  CONSTRAINT fk_event_announcements_org FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS event_website_rsvps (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  event_website_id BIGINT UNSIGNED NOT NULL,
+  event_id BIGINT UNSIGNED NOT NULL,
+  organization_id BIGINT UNSIGNED NOT NULL,
+  guest_name VARCHAR(190) NOT NULL,
+  guest_email VARCHAR(190) NULL,
+  guest_phone VARCHAR(40) NULL,
+  attendee_count INT NOT NULL DEFAULT 1,
+  message TEXT NULL,
+  response VARCHAR(20) NOT NULL DEFAULT 'confirmed',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_website_rsvps_event (event_id),
+  CONSTRAINT fk_website_rsvps_site FOREIGN KEY (event_website_id) REFERENCES event_websites(id) ON DELETE CASCADE,
+  CONSTRAINT fk_website_rsvps_event FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE CASCADE,
+  CONSTRAINT fk_website_rsvps_org FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

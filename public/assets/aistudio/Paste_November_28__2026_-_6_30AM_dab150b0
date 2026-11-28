@@ -1,0 +1,1324 @@
+# MASTER PROJECT PROMPT — UBUTUMIRE PLUS
+
+## 1. YOUR ROLE
+
+Act as a senior full-stack software engineer, SaaS architect, UI/UX designer, database engineer, security specialist and product designer.
+
+Your task is to design, develop and implement a complete, professional, production-oriented digital invitation and event management SaaS platform called:
+
+# UBUTUMIRE PLUS
+
+**Brand slogan:**
+- Kinyarwanda: Tegura. Tumira. Twishimane.
+- English: Create. Invite. Celebrate.
+
+Do not build only a demo, static interface or frontend prototype.
+
+Build a real, functional, responsive, secure, maintainable application with a working backend, database, authentication, invitation designer, templates, guest management, RSVP, QR codes and administrative dashboard.
+
+Work directly in the existing project directory. Inspect existing files and preserve useful work if any exists. Do not destroy existing files unnecessarily.
+
+The project must be beginner-maintainable, professionally organized and easy to extend.
+
+---
+
+# 2. PROJECT VISION
+
+UBUTUMIRE PLUS is a digital invitation and event management platform primarily designed for Rwanda, with the ability to expand to other African countries.
+
+It allows users to:
+
+- Create beautiful digital invitations.
+- Organize weddings, birthdays, graduations, church events, conferences and other occasions.
+- Select professionally designed templates.
+- Customize invitations with text, images, colors and fonts.
+- Manage large guest lists.
+- Import guests from CSV or Excel.
+- Generate personalized invitations.
+- Share invitations through WhatsApp, email and other supported channels.
+- Receive guest RSVP responses.
+- Generate unique QR codes for guests.
+- Verify guests at event entrances.
+- Track invitations and event statistics.
+- Manage optional event contributions.
+- Manage subscriptions and premium services.
+
+Support English and Kinyarwanda throughout the application.
+
+Use RWF as the default currency, while allowing other currencies to be configured.
+
+---
+
+# 3. TECHNOLOGY STACK
+
+Use the following stack:
+
+FRONTEND:
+- React
+- Vite
+- JavaScript
+- Tailwind CSS
+- React Router
+- Lucide React icons
+- React Hook Form
+- Zod validation
+- TanStack Query
+- Reusable React components
+
+BACKEND:
+- Node.js
+- Express.js
+- REST API
+- JavaScript or TypeScript consistently throughout the backend
+- JWT or secure session authentication
+- bcrypt password hashing
+- Zod request validation
+
+DATABASE:
+- MariaDB
+- mysql2
+- Proper relational database structure
+- Foreign keys
+- Database indexes
+- Database migrations
+- Seed scripts
+
+OTHER:
+- QR code generation and scanning libraries
+- CSV and Excel import
+- PDF generation
+- Image upload and processing
+- Git version control
+- Environment variables
+
+Use stable, compatible package versions.
+
+Do not introduce unnecessary frameworks or paid services.
+
+---
+
+# 4. PROFESSIONAL BRAND IDENTITY
+
+Create a premium, elegant, modern African digital brand.
+
+Brand name: UBUTUMIRE PLUS.
+
+Design direction:
+- Elegant
+- Modern
+- Minimalist
+- Premium
+- Friendly
+- Trustworthy
+- Easy to understand
+
+Suggested visual identity:
+- Deep navy blue
+- Elegant gold
+- Warm ivory
+- White
+- Subtle neutral backgrounds
+
+Use these colors consistently:
+- Primary: #172554
+- Secondary: #D4AF37
+- Background: #FAF9F6
+- White: #FFFFFF
+- Text: #1F2937
+
+Use attractive typography, excellent spacing, subtle shadows, smooth transitions and rounded cards.
+
+Avoid:
+- Excessive gradients
+- Too many colors
+- Crowded dashboards
+- Unnecessary animations
+- Tiny text
+- Complicated navigation
+
+Create a professional logo concept using the brand name and a suitable invitation/envelope symbol. Keep the logo replaceable.
+
+All pages must have a consistent visual identity.
+
+---
+
+# 5. PUBLIC WEBSITE
+
+Build a professional landing website.
+
+Pages:
+
+1. Home
+2. About Us
+3. How It Works
+4. Invitation Templates
+5. Event Categories
+6. Pricing
+7. Contact
+8. FAQ
+9. Login
+10. Register
+11. Privacy Policy
+12. Terms and Conditions
+
+HOME PAGE:
+
+Create:
+- Professional navigation bar.
+- Attractive hero section.
+- Main headline: "Every Celebration Deserves a Beautiful Invitation."
+- Kinyarwanda translation option.
+- Get Started button.
+- Explore Templates button.
+- Invitation previews.
+- How it works section.
+- Event categories.
+- Featured invitation templates.
+- Platform benefits.
+- Pricing preview.
+- Testimonials section with clearly identified sample content until genuine testimonials exist.
+- FAQ.
+- Footer.
+
+Use high-quality visual assets and real invitation previews.
+
+The website must work beautifully on phones, tablets and desktop computers.
+
+---
+
+# 6. AUTHENTICATION AND LOGIN
+
+This is a very important module.
+
+Create professional authentication pages.
+
+LOGIN PAGE:
+
+Include:
+- UBUTUMIRE PLUS logo.
+- Welcome back heading.
+- Email or phone number.
+- Password.
+- Show/hide password.
+- Remember me.
+- Forgot password.
+- Login button.
+- Register link.
+- English/Kinyarwanda language selector.
+- Clear validation messages.
+- Loading state.
+- Error state.
+- Success feedback.
+- Responsive layout.
+
+REGISTER PAGE:
+
+Fields:
+- First name.
+- Last name.
+- Email.
+- Phone number.
+- Country.
+- Password.
+- Confirm password.
+- Preferred language.
+- Accept terms and conditions.
+
+Implement:
+- Duplicate email detection.
+- Phone validation.
+- Strong password validation.
+- Password hashing.
+- Email verification when email service is configured.
+- Secure password recovery.
+- Session expiration.
+- Logout.
+- Protected routes.
+
+Never store passwords as plain text.
+
+Do not create publicly accessible administrator registration.
+
+ADMINISTRATOR ACCESS:
+
+Create the first platform Super Admin through a secure database seed or documented CLI setup process.
+
+Never hardcode production credentials in frontend code.
+
+Require the administrator to change any initial setup password.
+
+After login:
+- Users go directly to their correct dashboard.
+- Hide login/register buttons.
+- Show their profile and workspace menu.
+- Provide logout.
+- Prevent unauthorized dashboard access.
+
+Use secure authentication cookies where appropriate, CSRF protection when required, rate limiting and secure session handling.
+
+---
+
+# 7. USER ROLES AND PERMISSIONS
+
+Create role-based access control.
+
+PLATFORM SUPER ADMIN:
+- Manage all users.
+- Manage organizers.
+- Manage events.
+- Manage invitation templates.
+- Manage event categories.
+- Manage subscription plans.
+- Manage payments.
+- View system analytics.
+- Configure platform settings.
+- Review activity logs.
+- Suspend or reactivate accounts.
+
+EVENT ORGANIZER:
+- Create events.
+- Edit and delete own events.
+- Design invitations.
+- Manage own guests.
+- View RSVPs.
+- Share invitations.
+- View event analytics.
+- Manage event team members.
+
+EVENT MANAGER:
+- Manage assigned events.
+- Manage guest lists.
+- Monitor invitations.
+- View event responses.
+
+INVITATION DESIGNER:
+- Design assigned invitations.
+- Edit templates within assigned permissions.
+
+CHECK-IN STAFF:
+- Scan guest QR codes.
+- Verify guest invitations.
+- Register attendance.
+- View permitted event guest information.
+
+GUEST:
+- View personal invitation.
+- Submit RSVP.
+- Access event information.
+- Optionally contribute when the organizer enables it.
+
+Use permissions, not just hidden frontend buttons. Every protected backend endpoint must enforce authorization.
+
+Each organizer must have isolated private data.
+
+---
+
+# 8. ORGANIZER DASHBOARD
+
+Create a beautiful, professional dashboard.
+
+SIDEBAR:
+
+- Overview
+- My Events
+- Create Event
+- Invitations
+- Invitation Designer
+- Guests
+- Guest Groups
+- RSVP Management
+- QR Check-in
+- Analytics
+- Contributions
+- Notifications
+- Subscription
+- Team Members
+- Profile
+- Settings
+- Help and Support
+
+DASHBOARD OVERVIEW:
+
+Display:
+- Total events.
+- Active events.
+- Total guests.
+- Invitations generated.
+- Invitations sent.
+- Invitations opened, where measurable.
+- Accepted RSVPs.
+- Declined RSVPs.
+- Pending RSVPs.
+- Attendance.
+- Recent activities.
+- Upcoming events.
+- Quick action buttons.
+
+Use meaningful charts, clear labels and responsive layouts.
+
+Include event filtering by:
+- Upcoming.
+- Ongoing.
+- Completed.
+- Draft.
+- Archived.
+
+---
+
+# 9. EVENT MANAGEMENT
+
+Allow users to create unlimited event types subject to their subscription plan.
+
+Event creation fields:
+
+- Event title.
+- Event category.
+- Event description.
+- Organizer name.
+- Main image.
+- Event date.
+- Start time.
+- End time.
+- Time zone.
+- Venue name.
+- Full address.
+- Google Maps location URL.
+- Contact name.
+- Contact phone.
+- Contact email.
+- Event website.
+- Dress code.
+- Additional instructions.
+- Event privacy.
+- RSVP deadline.
+- Maximum guest capacity.
+
+Allow multiple event sessions and schedules.
+
+Actions:
+- Create.
+- View.
+- Edit.
+- Duplicate.
+- Publish.
+- Unpublish.
+- Archive.
+- Delete.
+
+Include confirmation dialogs for destructive actions.
+
+---
+
+# 10. PROFESSIONAL INVITATION TEMPLATE LIBRARY
+
+This is one of the most important parts of UBUTUMIRE PLUS.
+
+Create an attractive template marketplace.
+
+Categories:
+
+1. Traditional Weddings.
+2. Modern Weddings.
+3. Luxury Weddings.
+4. Minimalist Weddings.
+5. Birthday Invitations.
+6. Children's Birthdays.
+7. Graduation Invitations.
+8. Church Events.
+9. Conferences.
+10. Corporate Events.
+11. Baby Showers.
+12. Anniversaries.
+13. Engagement Ceremonies.
+14. Introduction Ceremonies.
+15. Family Gatherings.
+16. Custom Invitations.
+
+TEMPLATE FEATURES:
+
+Every template should have:
+- Unique template ID.
+- Name.
+- Category.
+- Description.
+- Preview image.
+- Color palette.
+- Typography.
+- Layout configuration.
+- Free or premium status.
+- Mobile preview.
+- Desktop preview.
+- Customizable content.
+- Active/inactive status.
+
+Create at least 12 genuinely different initial templates.
+
+Use original, locally appropriate design concepts:
+
+1. Royal Gold Wedding — luxury gold and ivory.
+2. Modern White Wedding — clean minimalist design.
+3. African Heritage Wedding — elegant African-inspired patterns.
+4. Traditional Rwandan Ceremony — refined cultural motifs.
+5. Floral Romance — flowers and soft colors.
+6. Black Luxury Celebration — sophisticated dark design.
+7. Elegant Birthday — colorful premium layout.
+8. Kids Birthday — cheerful playful layout.
+9. Graduation Excellence — academic style.
+10. Church Celebration — elegant spiritual event design.
+11. Corporate Excellence — professional business invitation.
+12. Baby Shower — soft pastel design.
+
+Do not make all templates look identical with only different colors.
+
+Each must have its own distinctive composition.
+
+Create realistic preview designs using original artwork or properly licensed visual assets.
+
+The template marketplace must support:
+- Search.
+- Category filtering.
+- Color filtering.
+- Free/premium filtering.
+- Preview.
+- Favorite templates.
+- Use this template.
+- Mobile preview.
+- Desktop preview.
+
+Allow the administrator to add, edit, upload and deactivate templates.
+
+Store template configuration in the database so that templates can be extended without rewriting the entire frontend.
+
+---
+
+# 11. INVITATION DESIGNER
+
+Create a professional invitation editor inspired by modern visual design tools.
+
+EDITOR LAYOUT:
+
+LEFT PANEL:
+- Templates.
+- Text.
+- Photos.
+- Backgrounds.
+- Elements.
+- Shapes.
+- Decorations.
+- Event information.
+- Schedule.
+
+CENTER:
+- Live invitation canvas.
+- Zoom.
+- Preview.
+- Mobile/desktop display.
+
+RIGHT PANEL:
+- Text settings.
+- Font family.
+- Font size.
+- Font weight.
+- Text color.
+- Alignment.
+- Background color.
+- Image positioning.
+- Spacing.
+- Borders.
+- Shadows.
+- Element positioning.
+
+FUNCTIONAL FEATURES:
+
+- Add text.
+- Edit text.
+- Delete text.
+- Upload photos.
+- Replace images.
+- Resize elements.
+- Move elements.
+- Change colors.
+- Change fonts.
+- Change background.
+- Add event details.
+- Add venue.
+- Add RSVP section.
+- Add schedule.
+- Undo/redo.
+- Autosave.
+- Save draft.
+- Preview.
+- Publish.
+
+Implement a reliable JSON-based design configuration.
+
+Do not rely on fake buttons.
+
+Support saving and restoring invitation designs.
+
+Allow the same design to be personalized for individual guests.
+
+Provide downloadable PNG and PDF output.
+
+---
+
+# 12. GUEST MANAGEMENT
+
+Build a complete guest management module.
+
+Guest fields:
+- First name.
+- Last name.
+- Phone number.
+- Email.
+- Guest group.
+- Family name.
+- Number of accompanying guests.
+- Special notes.
+- Invitation status.
+- RSVP status.
+- Unique invitation reference.
+
+Features:
+- Add guest.
+- Edit guest.
+- Delete guest.
+- Search.
+- Filter.
+- Sort.
+- Bulk select.
+- Bulk delete with confirmation.
+- CSV import.
+- Excel import.
+- CSV export.
+- Excel export.
+- Guest group management.
+- Family invitations.
+- Duplicate detection.
+
+When importing files:
+- Show import preview.
+- Validate required columns.
+- Report invalid rows.
+- Detect duplicates.
+- Allow the organizer to confirm import.
+
+Provide a downloadable import template.
+
+---
+
+# 13. PERSONALIZED INVITATION GENERATION
+
+Generate a separate personalized invitation for every guest.
+
+Each invitation must have:
+- Unique invitation ID.
+- Unique public token.
+- Guest name.
+- Event details.
+- QR code.
+- RSVP link.
+- Invitation status.
+
+Example:
+
+https://yourdomain.com/invite/unique-public-token
+
+Guest access must not require account registration.
+
+A guest must only access their own personalized invitation.
+
+Allow the organizer to regenerate invitations when appropriate, while safely invalidating old links if necessary.
+
+Invitation statuses:
+- Draft.
+- Generated.
+- Sent.
+- Delivered, only when confirmed by provider.
+- Opened, where measurable.
+- Accepted.
+- Declined.
+- Expired.
+
+Do not report an invitation as delivered or opened unless supported by actual evidence.
+
+---
+
+# 14. INVITATION SHARING
+
+Support:
+
+- WhatsApp sharing.
+- Email.
+- SMS provider integration.
+- Copy invitation link.
+- Download invitation.
+- Bulk invitation preparation.
+
+Create personalized messages.
+
+Example:
+
+"Hello [Guest Name],
+
+You are warmly invited to [Event Name].
+
+Date: [Event Date]
+Time: [Event Time]
+Venue: [Venue]
+
+Please confirm your attendance using your personal invitation link.
+
+We look forward to celebrating with you!
+
+UBUTUMIRE PLUS"
+
+Use WhatsApp share links for the initial version.
+
+Do not claim automatic WhatsApp delivery without an approved WhatsApp Business API integration.
+
+Keep external messaging providers configurable.
+
+---
+
+# 15. RSVP MANAGEMENT
+
+Allow guests to respond:
+
+- Accept.
+- Decline.
+- Maybe, if enabled.
+
+Optional fields:
+- Number of attendees.
+- Accompanying guest names.
+- Dietary preferences.
+- Message to organizer.
+
+Features:
+- RSVP deadline.
+- Response editing.
+- Duplicate response protection.
+- Confirmation screen.
+- Automatic organizer notification.
+- Guest response dashboard.
+- RSVP export.
+
+Do not allow guests to exceed their authorized guest allowance.
+
+---
+
+# 16. QR CODE AND EVENT CHECK-IN
+
+Generate a unique QR code for every invitation.
+
+Build a mobile-friendly check-in interface.
+
+Features:
+- Camera QR scanning.
+- Manual invitation lookup.
+- Guest verification.
+- Event verification.
+- Valid/invalid status.
+- Already checked-in warning.
+- Attendance timestamp.
+- Check-in staff identification.
+- Guest attendance history.
+- Attendance dashboard.
+
+Never expose guest personal information through predictable QR identifiers.
+
+Use secure opaque tokens and validate event access.
+
+Prevent duplicate check-ins unless authorized staff explicitly correct an attendance record.
+
+Provide an offline-ready check-in design as a later enhancement, with secure synchronization.
+
+---
+
+# 17. ANALYTICS AND REPORTS
+
+Create useful event analytics.
+
+Metrics:
+- Total guests.
+- Invitations generated.
+- Invitations sent.
+- Delivery confirmations.
+- Opens where measurable.
+- Accepted.
+- Declined.
+- Pending.
+- Checked in.
+- Attendance percentage.
+
+Charts:
+- RSVP distribution.
+- Invitation activity over time.
+- Guest group distribution.
+- Attendance comparison.
+
+Reports:
+- Guest list.
+- RSVP report.
+- Attendance report.
+- Invitation report.
+
+Allow CSV, Excel and PDF exports.
+
+Use real database records, not hardcoded statistics.
+
+---
+
+# 18. CONTRIBUTIONS AND PAYMENTS
+
+Create an optional event contribution module.
+
+Organizers can:
+- Enable contributions.
+- Disable contributions.
+- Set a target amount.
+- Provide contribution information.
+- View verified contributions.
+
+Design payment integration to support providers available in Rwanda, subject to their current API and business requirements.
+
+Keep payment providers modular.
+
+Payment workflow:
+1. Create payment request.
+2. Redirect or initiate provider payment.
+3. Receive provider confirmation.
+4. Verify callback/webhook authenticity.
+5. Update transaction status.
+6. Record payment history.
+
+Never trust frontend payment confirmation.
+
+Never store card credentials.
+
+Support statuses:
+- Pending.
+- Successful.
+- Failed.
+- Cancelled.
+- Refunded.
+
+Do not simulate successful payments in production.
+
+---
+
+# 19. SUBSCRIPTION AND BUSINESS MODEL
+
+Implement configurable subscription plans.
+
+FREE:
+- Limited events.
+- Limited invitations.
+- Basic templates.
+- Basic RSVP.
+
+STARTER:
+- Increased guest limits.
+- Premium templates.
+- Additional customization.
+
+PROFESSIONAL:
+- Advanced analytics.
+- Team management.
+- Advanced invitation tools.
+- More event capacity.
+
+BUSINESS:
+- Multiple team members.
+- Advanced reporting.
+- Higher limits.
+- Business support.
+
+Administrators can configure:
+- Plan name.
+- Price.
+- Duration.
+- Invitation limit.
+- Event limit.
+- Storage limit.
+- Features.
+- Active status.
+
+Do not hardcode prices throughout the application.
+
+Enforce subscription limits on the backend.
+
+---
+
+# 20. PLATFORM ADMINISTRATION
+
+Create a separate protected Super Admin dashboard.
+
+Sidebar:
+- Overview.
+- Users.
+- Organizers.
+- Events.
+- Templates.
+- Event Categories.
+- Subscription Plans.
+- Payments.
+- Reports.
+- Notifications.
+- Activity Logs.
+- System Settings.
+
+Admin features:
+- View platform statistics.
+- Manage users.
+- Suspend/reactivate users.
+- Manage event categories.
+- Create/edit/delete templates.
+- Manage plans.
+- Review payments.
+- Monitor events.
+- Review platform activity.
+- Configure languages.
+- Configure currency.
+- Configure platform branding.
+
+All administrator operations must be audited.
+
+Protect administrative actions with strict backend permissions.
+
+---
+
+# 21. DATABASE DESIGN
+
+Create a MariaDB database:
+
+ubutumire_plus_db
+
+Design normalized tables including:
+
+- users
+- roles
+- permissions
+- role_permissions
+- user_roles
+- organizations
+- organization_members
+- events
+- event_categories
+- event_schedules
+- templates
+- template_sections
+- template_favorites
+- invitations
+- invitation_designs
+- guests
+- guest_groups
+- invitation_deliveries
+- rsvps
+- qr_codes
+- check_ins
+- media
+- notifications
+- subscriptions
+- subscription_plans
+- payments
+- contributions
+- activity_logs
+- password_reset_tokens
+- email_verification_tokens
+- platform_settings
+
+Add:
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Useful indexes.
+- created_at.
+- updated_at.
+- Appropriate deletion rules.
+
+Use migrations.
+
+Create a seed script with:
+- Event categories.
+- Initial templates.
+- Subscription plans.
+- Default platform settings.
+- First administrator setup mechanism.
+
+Avoid storing unnecessary duplicated data.
+
+---
+
+# 22. SECURITY REQUIREMENTS
+
+Implement:
+
+- Secure password hashing.
+- Authentication and authorization.
+- Protected backend routes.
+- Input validation.
+- SQL injection prevention.
+- Rate limiting.
+- Secure cookies.
+- CORS configuration.
+- CSRF protection where applicable.
+- File upload validation.
+- File size limits.
+- Secure public invitation tokens.
+- Access control by organization.
+- Environment variables.
+- Audit logs.
+- Secure error handling.
+- Database backup documentation.
+
+Never expose:
+- Password hashes.
+- Private environment variables.
+- Secret tokens.
+- Payment credentials.
+- Private guest records.
+
+Do not put secrets in GitHub.
+
+Create a .env.example file with placeholders.
+
+---
+
+# 23. LANGUAGES AND LOCALIZATION
+
+Support:
+- English.
+- Kinyarwanda.
+
+Create a language switcher.
+
+Translate:
+- Navigation.
+- Buttons.
+- Forms.
+- Validation.
+- Notifications.
+- Dashboard.
+- Invitation content defaults.
+- Public website.
+
+Use a proper translation dictionary instead of hardcoding text everywhere.
+
+Allow invitations to contain custom content in other languages too.
+
+---
+
+# 24. USER EXPERIENCE
+
+The platform must be extremely easy to use.
+
+A first-time organizer should be able to create an event without technical knowledge.
+
+Create an onboarding wizard:
+
+STEP 1: Create account.
+
+STEP 2: Enter organizer information.
+
+STEP 3: Select event category.
+
+STEP 4: Enter event information.
+
+STEP 5: Choose an invitation template.
+
+STEP 6: Customize invitation.
+
+STEP 7: Add guests.
+
+STEP 8: Preview and publish.
+
+STEP 9: Share invitations.
+
+STEP 10: Track responses.
+
+Add:
+- Helpful empty states.
+- Tooltips.
+- Clear error messages.
+- Confirmation dialogs.
+- Loading indicators.
+- Success notifications.
+- Search and filters.
+- Responsive navigation.
+- Accessible labels.
+- Keyboard accessibility.
+
+Never leave nonfunctional buttons.
+
+---
+
+# 25. PROJECT STRUCTURE
+
+Organize the project professionally.
+
+Suggested structure:
+
+ubutumire-plus/
+│
+├── client/
+│   ├── public/
+│   └── src/
+│       ├── assets/
+│       ├── components/
+│       ├── layouts/
+│       ├── pages/
+│       │   ├── public/
+│       │   ├── auth/
+│       │   ├── organizer/
+│       │   ├── admin/
+│       │   └── guest/
+│       ├── features/
+│       │   ├── events/
+│       │   ├── invitations/
+│       │   ├── templates/
+│       │   ├── guests/
+│       │   ├── rsvp/
+│       │   ├── checkin/
+│       │   └── analytics/
+│       ├── hooks/
+│       ├── services/
+│       ├── contexts/
+│       ├── locales/
+│       ├── utils/
+│       └── App.jsx
+│
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── database/
+│   │   ├── middleware/
+│   │   ├── modules/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── utils/
+│   │   ├── validators/
+│   │   └── app.js
+│   ├── migrations/
+│   ├── seeds/
+│   └── uploads/
+│
+├── docs/
+│   ├── PROJECT_OVERVIEW.md
+│   ├── DATABASE_SCHEMA.md
+│   ├── API_DOCUMENTATION.md
+│   ├── INSTALLATION.md
+│   └── USER_GUIDE.md
+│
+├── .gitignore
+└── README.md
+
+You may improve this structure where necessary.
+
+---
+
+# 26. TESTING
+
+Test every major feature.
+
+Frontend:
+- Page rendering.
+- Form validation.
+- Responsive layouts.
+- Navigation.
+- Authentication states.
+
+Backend:
+- API responses.
+- Authentication.
+- Permissions.
+- Input validation.
+- Error handling.
+
+Database:
+- Connections.
+- Migrations.
+- Relationships.
+- Data integrity.
+
+End-to-end:
+- Register.
+- Login.
+- Create event.
+- Select template.
+- Customize invitation.
+- Add guests.
+- Generate invitations.
+- Share invitation.
+- Submit RSVP.
+- Scan QR.
+- View analytics.
+
+Verify that users cannot access other organizations' private data.
+
+Create automated tests for important business logic.
+
+---
+
+# 27. DEVELOPMENT RULES FOR OPENCODE
+
+Follow these rules strictly:
+
+1. Inspect the existing project before making changes.
+2. Check Node.js, npm and MariaDB availability.
+3. Do not overwrite useful existing files.
+4. Create a development plan.
+5. Build the project in logical stages.
+6. Explain important architectural decisions.
+7. Implement real functionality, not decorative interfaces.
+8. Connect frontend pages to actual backend APIs.
+9. Connect backend modules to MariaDB.
+10. Test every major module.
+11. Fix errors before continuing.
+12. Keep dependencies organized.
+13. Use reusable components.
+14. Avoid duplicate code.
+15. Do not hardcode fake dashboard statistics.
+16. Do not expose secrets.
+17. Never silently delete user data.
+18. Document all setup commands.
+19. Make the application run locally on Zorin OS.
+20. Keep the design professional and consistent.
+
+If an external service is not configured, implement a clear integration interface and setup instructions. Do not pretend that the service is working.
+
+---
+
+# 28. IMPLEMENTATION ORDER
+
+Do not attempt to generate the entire application in one uncontrolled operation.
+
+Follow this order:
+
+PHASE 1:
+- Inspect environment.
+- Initialize frontend.
+- Initialize backend.
+- Configure MariaDB.
+- Create project documentation.
+
+PHASE 2:
+- Database schema.
+- Migrations.
+- Seeds.
+- Database connection.
+
+PHASE 3:
+- Registration.
+- Login.
+- Authentication.
+- Roles and permissions.
+
+PHASE 4:
+- Public website.
+- Navigation.
+- Responsive design.
+- Language switching.
+
+PHASE 5:
+- Organizer dashboard.
+- Event management.
+- Onboarding.
+
+PHASE 6:
+- Template library.
+- Invitation designer.
+- Design persistence.
+
+PHASE 7:
+- Guest management.
+- CSV/Excel import.
+- Personalized invitation generation.
+
+PHASE 8:
+- Invitation sharing.
+- RSVP.
+- Notifications.
+
+PHASE 9:
+- QR codes.
+- Check-in.
+- Analytics.
+
+PHASE 10:
+- Contributions.
+- Payment integration.
+- Subscription management.
+
+PHASE 11:
+- Super Admin dashboard.
+- Platform settings.
+- Audit logs.
+
+PHASE 12:
+- Security review.
+- Testing.
+- Performance.
+- Deployment preparation.
+
+At the end of each phase:
+- Run the application.
+- Test implemented features.
+- Fix errors.
+- Update documentation.
+- Summarize completed work.
+- Identify remaining work.
+
+Do not claim a feature is complete unless it has actually been implemented and tested.
+
+---
+
+# 29. FINAL PRODUCT QUALITY
+
+The finished product must look and feel like a professional commercial SaaS product.
+
+The experience should be comparable in usability and visual quality to modern event management and design platforms.
+
+Prioritize:
+1. Excellent invitation templates.
+2. Easy invitation customization.
+3. Simple event creation.
+4. Excellent mobile experience.
+5. Reliable guest management.
+6. Secure personalized invitations.
+7. Accurate RSVP tracking.
+8. Reliable QR check-in.
+9. Professional organizer dashboard.
+10. Secure platform administration.
+
+The platform must be designed to scale beyond Rwanda.
+
+---
+
+# 30. START NOW
+
+Begin by inspecting the existing project folder and development environment.
+
+Then:
+
+1. Report what already exists.
+2. Identify missing dependencies.
+3. Propose the implementation plan.
+4. Initialize the project safely.
+5. Create the documentation.
+6. Implement Phase 1.
+7. Test Phase 1.
+8. Explain exactly what I should do next.
+
+I am learning software development, so explain terminal commands and important changes in simple language.
+
+Do not stop after creating a plan. Start implementing the project and continue phase by phase, keeping the project functional at every stage.
+
+PROJECT NAME: UBUTUMIRE PLUS
+
+SLOGAN: Tegura. Tumira. Twishimane.
+
+MISSION: Make creating, sending and managing digital invitations easy, beautiful and accessible to everyone.
+
+Build something real, useful, secure and professional.

@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+:root {
+  /* Rwandan heritage palette — warm cream, ivory, navy and champagne gold. */
+  --color-cream: #FAF5E9;
+  --color-navy: #172554;
+  --color-gold: #D4AF37;
+  --color-ivory: #FAF8F2;
+  --color-white: #FFFFFF;
+  --color-beige: #F1EDE3;
+  --color-text: #1F2937;
+  --color-muted: #6B7280;
+  --color-border: #E5E7EB;
+  --color-emerald: #124B3A;
+  --color-rose: #A85D70;
+  --color-black: #111111;
+  --color-terracotta: #853F2B;
+  --bg-dashboard: #F5F6FA;
+  --bg-admin: #F4F6FA;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-cream: #FAF5E9;
+  --color-brand-navy: #172554;
+  --color-brand-navy-deep: #0F1B3D;
+  --color-brand-gold: #D4AF37;
+  --color-brand-gold-deep: #9A7B2C;
+  --color-brand-gold-hover: #C6A02E;
+  --color-brand-gold-ink: #7A5D12;
+  --color-brand-ivory: #FAF8F2;
+  --color-brand-beige: #F1EDE3;
+  --color-brand-hairline: #E7DFC8;
+  --color-brand-line: #E5E7EB;
+  --color-brand-text: #1F2937;
+  --color-brand-muted: #6B7280;
+  --color-brand-border: #E5E7EB;
+  --color-brand-emerald: #124B3A;
+  --color-brand-rose: #A85D70;
+  --color-brand-black: #111111;
+  --color-brand-terracotta: #853F2B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    background-color: var(--color-ivory);
+    color: var(--color-text);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, .font-editorial {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+@keyframes auth-photo-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.auth-photo {
+  animation: auth-photo-fade 900ms ease-out;
+}
+
+.type-hero {
+  font-family: var(--font-serif);
+  font-size: 2.25rem; /* 36px mobile */
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .type-hero {
+    font-size: 3.5rem; /* 56px desktop */
+    line-height: 1.08;
+  }
+}
+
+.type-section {
+  font-family: var(--font-serif);
+  font-size: 1.75rem; /* 28px mobile */
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .type-section {
+    font-size: 2.375rem; /* 38px desktop */
+    line-height: 1.14;
+  }
+}
+
+.type-page {
+  font-family: var(--font-serif);
+  font-size: 1.5625rem; /* 25px mobile */
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .type-page {
+    font-size: 2rem; /* 32px desktop */
+    line-height: 1.18;
+  }
+}
+
+.type-card {
+  font-size: 1.1875rem; /* 19px mobile */
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .type-card {
+    font-size: 1.375rem; /* 22px desktop */
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  body {
+    background-color: #FFFFFF !important;
+    color: #111111 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
